@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aivis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="popup">
+      <header class="hero">
+        <div class="hero__mark" aria-hidden="true"></div>
+        <div class="hero__text">
+          <p class="hero__eyebrow">Visual calibration</p>
+          <h1 class="hero__title">Aivis</h1>
+          <p class="hero__tagline">Tune the page for your vision. Changes apply as you adjust.</p>
+        </div>
+      </header>
+
+      <section class="panel panel--power" aria-labelledby="power-label">
+        <div class="panel__row">
+          <div class="panel__label">
+            <span id="power-label" class="label-strong">Extension</span>
+            <span class="label-hint">Master switch for this tab</span>
+          </div>
+          <label class="switch">
+            <input id="enabled" type="checkbox" checked />
+            <span class="switch__track" aria-hidden="true"></span>
+            <span class="switch__thumb" aria-hidden="true"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="profile-label">
+        <label id="profile-label" class="field-label" for="profile">Color profile</label>
+        <div class="select-wrap">
+          <select id="profile" class="select">
+            <option value="none">Default (no simulation)</option>
+            <option value="protanopia">Protanopia</option>
+            <option value="deuteranopia">Deuteranopia</option>
+            <option value="tritanopia">Tritanopia</option>
+            <option value="achromatopsia">Achromatopsia</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel panel--sliders" aria-label="Picture adjustments">
+        <div class="slider-block">
+          <div class="slider-block__head">
+            <label class="field-label" for="contrast">Contrast</label>
+            <output class="value-pill" id="contrastOut" for="contrast">—</output>
+          </div>
+          <input id="contrast" class="range" type="range" min="0.6" max="2" step="0.1" />
+        </div>
+        <div class="slider-block">
+          <div class="slider-block__head">
+            <label class="field-label" for="brightness">Brightness</label>
+            <output class="value-pill" id="brightnessOut" for="brightness">—</output>
+          </div>
+          <input id="brightness" class="range" type="range" min="0.6" max="2" step="0.1" />
+        </div>
+        <div class="slider-block">
+          <div class="slider-block__head">
+            <label class="field-label" for="saturation">Saturation</label>
+            <output class="value-pill" id="saturationOut" for="saturation">—</output>
+          </div>
+          <input id="saturation" class="range" type="range" min="0" max="2" step="0.1" />
+        </div>
+        <div class="slider-block">
+          <div class="slider-block__head">
+            <label class="field-label" for="fontScale">Font scale</label>
+            <output class="value-pill" id="fontScaleOut" for="fontScale">—</output>
+          </div>
+          <input id="fontScale" class="range" type="range" min="0.8" max="2" step="0.1" />
+        </div>
+        <div class="slider-block">
+          <div class="slider-block__head">
+            <label class="field-label" for="spacing">Line spacing</label>
+            <output class="value-pill" id="spacingOut" for="spacing">—</output>
+          </div>
+          <input id="spacing" class="range" type="range" min="0.8" max="2" step="0.1" />
+        </div>
+      </section>
+
+      <footer class="foot">
+        <label class="scope">
+          <input id="siteScope" type="checkbox" class="scope__input" />
+          <span class="scope__box" aria-hidden="true"></span>
+          <span class="scope__copy">
+            <span class="scope__title">Remember for this site only</span>
+            <span class="scope__hint">Overrides your global defaults on this hostname.</span>
+          </span>
+        </label>
+      </footer>
+    </main>
+    <script src="../shared/constants.js"></script>
+    <script src="./popup.js"></script>
+  </body>
+</html>

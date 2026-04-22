@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aivis — Stored settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="layout">
+      <header class="mast">
+        <div class="mast__bar" aria-hidden="true"></div>
+        <div>
+          <p class="mast__eyebrow">Diagnostics</p>
+          <h1 class="mast__title">Aivis options</h1>
+          <p class="mast__lede">
+            Raw JSON synced to your account via Chrome. Useful if you are migrating machines or
+            verifying per-site overrides.
+          </p>
+        </div>
+      </header>
+
+      <section class="card" aria-labelledby="json-heading">
+        <h2 id="json-heading" class="card__title">chrome.storage.sync</h2>
+        <pre id="settings" class="code-block" tabindex="0"></pre>
+      </section>
+    </div>
+    <script src="../shared/constants.js"></script>
+    <script src="./options.js"></script>
+  </body>
+</html>
